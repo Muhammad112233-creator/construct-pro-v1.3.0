@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#172B4D" />
+  <meta name="description" content="CONSTRUCT PRO — Manage Your Builds Easily. Offline Personal Construction Management Software." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CONSTRUCT PRO" />
+
+  <title>CONSTRUCT PRO — Manage Your Builds Easily</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <!-- Prevent theme / RTL flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cp_theme') || 'light';
+        var l = localStorage.getItem('cp_lang') || 'en';
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        document.documentElement.setAttribute('lang', l === 'ur' ? 'ur' : 'en');
+        document.documentElement.setAttribute('dir', l === 'ur' ? 'rtl' : 'ltr');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+  <link rel="stylesheet" href="./css/rtl.css" />
+  <link rel="stylesheet" href="./css/print.css" />
+
+  <!-- Offline Report Libraries (Zero CDN / Zero External Requests) -->
+  <script defer src="./assets/vendor/jspdf.umd.min.js"></script>
+  <script defer src="./assets/vendor/jspdf.plugin.autotable.min.js"></script>
+  <script defer src="./assets/vendor/exceljs.min.js"></script>
+  <script defer src="./assets/vendor/jszip.min.js"></script>
+</head>
+<body>
+  <!-- Premium Lightweight Splash Screen -->
+  <div id="app-splash" class="app-splash" role="status" aria-label="Loading CONSTRUCT PRO">
+    <div class="splash-card" id="splash-card">
+      <div class="splash-logo-wrap">
+        <img src="./assets/logo/logo-mark.svg" alt="CONSTRUCT PRO Logo" />
+      </div>
+      <div class="splash-title">CONSTRUCT <span>PRO</span></div>
+      <div class="splash-tagline" id="splash-tagline-text">Manage Your Builds Easily</div>
+      <div class="splash-loader" id="splash-loader-box"><div class="splash-loader-bar"></div></div>
+      <div class="splash-status" id="splash-status-text">Preparing local workspace...</div>
+    </div>
+  </div>
+
+  <!-- Application Root Shell -->
+  <div id="app-shell" class="app-shell"></div>
+
+  <noscript>
+    <div style="padding:24px;font-family:sans-serif;max-width:540px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px;">
+      <h2>JavaScript Required</h2>
+      <p>CONSTRUCT PRO runs locally in your browser using IndexedDB and requires JavaScript enabled.</p>
+    </div>
+  </noscript>
+
+  <!-- Lightweight Startup Watchdog & Error Diagnostics -->
+  <script>
+    (function () {
+      var bootErrors = [];
+      function showStartupDiagnostic(headline, detail) {
+        var statusEl = document.getElementById('splash-status-text');
+        var loaderEl = document.getElementById('splash-loader-box');
+        var cardEl = document.getElementById('splash-card');
+        if (!statusEl || !cardEl) return;
+        if (loaderEl) loaderEl.style.display = 'none';
+        statusEl.style.color = '#FCA5A5';
+        statusEl.textContent = headline;
+
+        var existingHelp = document.getElementById('splash-diag-box');
+        if (existingHelp) {
+          existingHelp.querySelector('#splash-diag-detail').textContent = detail;
+          return;
+        }
+
+        var box = document.createElement('div');
+        box.id = 'splash-diag-box';
+        box.style.cssText = 'margin-top:14px;padding:12px;border-radius:12px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.16);font-size:0.78rem;line-height:1.45;color:#E2E8F0;text-align:left;width:100%;';
+
+        var detailP = document.createElement('div');
+        detailP.id = 'splash-diag-detail';
+        detailP.style.cssText = 'margin-bottom:10px;word-break:break-word;';
+        detailP.textContent = detail;
+        box.appendChild(detailP);
+
+        var btnRow = document.createElement('div');
+        btnRow.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;';
+
+        var resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.textContent = 'Clear Cache & Reload';
+        resetBtn.style.cssText = 'flex:1;padding:8px 10px;border-radius:8px;border:none;background:#2563EB;color:#fff;font-weight:700;cursor:pointer;font-size:0.76rem;';
+        resetBtn.onclick = function () {
+          Promise.resolve()
+            .then(function () {
+              if ('serviceWorker' in navigator) {
+                return navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                });
+              }
+            })
+            .then(function () {
+              if ('caches' in window) {
+                return caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                });
+              }
+            })
+            .finally(function () { window.location.reload(); });
+        };
+        btnRow.appendChild(resetBtn);
+        box.appendChild(btnRow);
+        cardEl.appendChild(box);
+      }
+
+      if (window.location.protocol === 'file:') {
+        showStartupDiagnostic(
+          'Local HTTP server required',
+          'You opened index.html directly via file://. Open the root project folder in VS Code, right-click index.html, and select "Open with Live Server".'
+        );
+        return;
+      }
+
+      window.addEventListener('error', function (e) {
+        if (window.__CP_BOOTED__) return;
+        var msg = (e && e.message) ? e.message : 'Script failed to load.';
+        bootErrors.push(msg);
+        showStartupDiagnostic('Startup script error', msg + ' — Open Browser DevTools (F12 → Console) and ensure all project folders (js, css, database, pages, components, utils, reports, assets) are in the Live Server root.');
+      });
+
+      window.addEventListener('unhandledrejection', function (e) {
+        if (window.__CP_BOOTED__) return;
+        var reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Promise rejected during startup.';
+        bootErrors.push(reason);
+        showStartupDiagnostic('Startup failed', reason);
+      });
+
+      setTimeout(function () {
+        if (window.__CP_BOOTED__) return;
+        if (bootErrors.length) {
+          showStartupDiagnostic('Startup interrupted', bootErrors[0]);
+        } else if (!window.__CP_MODULE_LOADED__) {
+          showStartupDiagnostic(
+            'App module did not execute',
+            'Ensure VS Code opened the root CONSTRUCT PRO folder (containing index.html, js/, database/, pages/, utils/, css/) and try "Open with Live Server" in Chrome/Edge (not VS Code internal preview), or click Clear Cache & Reload below.'
+          );
+        } else {
+          showStartupDiagnostic(
+            'Workspace startup timed out',
+            'IndexedDB or local storage did not respond in time. If using VS Code embedded Live Preview, open http://127.0.0.1:5500 in Chrome or Edge directly, or click Clear Cache & Reload.'
+          );
+        }
+      }, 6500);
+    })();
+  </script>
+
+  <script type="module" src="./js/app.js" onerror="window.dispatchEvent(new ErrorEvent('error',{message:'Failed to load ./js/app.js (check Live Server folder path or 404).'}))"></script>
+</body>
+</html>

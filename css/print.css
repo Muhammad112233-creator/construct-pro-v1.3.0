@@ -1,0 +1,98 @@
+/* ==========================================================================
+   CONSTRUCT PRO — Print-Friendly Stylesheet for Statements, Bills & Summaries
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 11pt !important;
+  }
+
+  .app-splash,
+  .sidebar,
+  .topbar,
+  .mobile-bottom-nav,
+  .mobile-drawer-backdrop,
+  .global-banners,
+  .tabs-bar,
+  .page-header-actions,
+  .toolbar,
+  .toast-container,
+  .no-print,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  .app-shell,
+  .main-wrapper,
+  .page-content {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid-page;
+    margin-bottom: 12pt !important;
+  }
+
+  .kpi-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8pt !important;
+  }
+
+  .kpi-card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    padding: 8pt !important;
+  }
+
+  .table-container {
+    overflow: visible !important;
+    border: 1px solid #CBD5E1 !important;
+  }
+
+  .data-table th {
+    background: #172B4D !important;
+    color: #FFFFFF !important;
+  }
+
+  .data-table tr {
+    break-inside: avoid;
+  }
+
+  /* When printing a dedicated voucher sheet from print-view.js */
+  body.cp-printing-sheet #app-shell {
+    display: none !important;
+  }
+
+  #cp-print-sheet {
+    display: block !important;
+    width: 100% !important;
+    color: #0F172A !important;
+    background: #FFFFFF !important;
+  }
+}
+
+#cp-print-sheet {
+  display: none;
+}

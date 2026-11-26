@@ -1,0 +1,67 @@
+/* ==========================================================================
+   CONSTRUCT PRO — Urdu RTL Typography & Directional Adjustments
+   ========================================================================== */
+
+[dir="rtl"] body {
+  font-family: var(--font-urdu);
+  line-height: 1.85;
+}
+
+[dir="rtl"] .brand-name,
+[dir="rtl"] .splash-title {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .kpi-value,
+[dir="rtl"] .finance-mini-value,
+[dir="rtl"] .worker-stat-val,
+[dir="rtl"] .tx-amount,
+[dir="rtl"] .currency,
+[dir="rtl"] .num {
+  font-family: var(--font-sans);
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+[dir="rtl"] td.num,
+[dir="rtl"] th.num {
+  display: table-cell;
+  direction: ltr;
+  text-align: left;
+}
+
+[dir="rtl"] .nav-section-label {
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+
+[dir="rtl"] .sidebar-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .form-control,
+[dir="rtl"] select.form-control,
+[dir="rtl"] textarea.form-control {
+  text-align: right;
+}
+
+[dir="rtl"] input[type="number"].form-control,
+[dir="rtl"] input[type="date"].form-control,
+[dir="rtl"] input[type="tel"].form-control {
+  direction: ltr;
+  text-align: left;
+}
+
+[dir="rtl"] .modal-footer {
+  justify-content: flex-start;
+}
+
+@media (max-width: 1023px) {
+  [dir="rtl"] .sidebar {
+    transform: translateX(105%);
+  }
+  [dir="rtl"] .app-shell.mobile-menu-open .sidebar {
+    transform: translateX(0);
+  }
+}

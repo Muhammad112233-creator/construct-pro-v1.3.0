@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none" role="img" aria-label="CONSTRUCT PRO Logo Mark">
+  <defs>
+    <linearGradient id="cpBlueGrad" x1="28" y1="36" x2="92" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="cpTealGrad" x1="14" y1="48" x2="106" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer architectural house frame -->
+  <path d="M60 12L14 48V100C14 103.314 16.6863 106 20 106H100C103.314 106 106 103.314 106 100V48L60 12Z" fill="#172B4D"/>
+  <!-- Crisp white inner architectural wall -->
+  <path d="M60 25L25 52.5V95H95V52.5L60 25Z" fill="#FFFFFF"/>
+  <!-- Modern stepped blue elevation -->
+  <path d="M60 36L35 55.5V95H85V55.5L60 36Z" fill="url(#cpBlueGrad)"/>
+  <!-- Precision white structural portal / doorway -->
+  <rect x="48" y="65" width="24" height="30" rx="3" fill="#172B4D"/>
+  <!-- Minimal architectural window panes -->
+  <rect x="53.5" y="71" width="5.5" height="6" rx="1.2" fill="#38BDF8"/>
+  <rect x="61" y="71" width="5.5" height="6" rx="1.2" fill="#38BDF8"/>
+  <!-- Architectural Teal pitched roof crest -->
+  <path d="M60 11L107 47.5L101.5 54.5L60 22L18.5 54.5L13 47.5L60 11Z" fill="url(#cpTealGrad)"/>
+  <!-- Architectural foundation level bar -->
+  <rect x="20" y="94" width="80" height="5.5" rx="2.75" fill="url(#cpTealGrad)"/>
+</svg>
